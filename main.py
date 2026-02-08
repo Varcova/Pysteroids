@@ -28,6 +28,7 @@ def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
+    print(f"Player Collision Flag: {p1_player.getCollisionToggle()}")
 
 
 
@@ -49,7 +50,7 @@ def main():
         screen.fill("black")
         updatable.update(dt)
         for rock in asteroids:
-            if rock.collides_with(p1_player) == True:
+            if rock.collides_with(p1_player) == True and p1_player.getCollisionToggle() == 1:
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
